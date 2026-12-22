@@ -63,7 +63,9 @@ export function Hero() {
           Awhalwadi <i></i> East Pune
         </p>
         <p className="hero__sub">
-          <span>Own</span> <strong>Greater</strong> <span>&middot; The Art of Living Well</span>
+          <span>Own</span> <strong>Greater</strong> <span>
+            <i className="hero__dot">&middot; </i>The Art of Living Well
+          </span>
         </p>
       </div>
 

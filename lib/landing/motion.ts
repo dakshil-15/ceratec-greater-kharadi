@@ -109,6 +109,8 @@ export function initMotion({ lenisRef }: { lenisRef: RefObject<Lenis | null> }) 
   lenisRef.current = lenis;
 
   const mm = gsap.matchMedia();
+  // Phones get shorter pinned stories. Read inside function-based `end`s so a resize picks up the other value.
+  const isPhone = () => window.matchMedia("(max-width: 900px)").matches;
 
   const ctx = gsap.context(() => {
     /* Preloader -> Hero intro */
@@ -257,7 +259,7 @@ export function initMotion({ lenisRef }: { lenisRef: RefObject<Lenis | null> }) 
         scrollTrigger: {
           trigger: ".film",
           start: "top top",
-          end: () => "+=" + filmLines.length * 55 + "%",
+          end: () => "+=" + filmLines.length * (isPhone() ? 28 : 55) + "%",
           pin: ".film__stage",
           scrub: 0.5,
           onUpdate: (self) =>
@@ -316,7 +318,7 @@ export function initMotion({ lenisRef }: { lenisRef: RefObject<Lenis | null> }) 
         scrollTrigger: {
           trigger: ".trinity",
           start: "top top",
-          end: "+=220%",
+          end: () => (isPhone() ? "+=120%" : "+=220%"),
           pin: ".trinity__stage",
           scrub: 0.6,
           onUpdate: (self) => showLabel(Math.min(2, Math.floor(self.progress * 3))),
@@ -328,7 +330,7 @@ export function initMotion({ lenisRef }: { lenisRef: RefObject<Lenis | null> }) 
     /* Circle reveal. Pinned triggers must be created in page order, so this follows Trinity. */
     gsap
       .timeline({
-        scrollTrigger: { trigger: ".reveal", start: "top top", end: "+=160%", pin: ".reveal__stage", scrub: 0.6 },
+        scrollTrigger: { trigger: ".reveal", start: "top top", end: () => (isPhone() ? "+=80%" : "+=160%"), pin: ".reveal__stage", scrub: 0.6 },
       })
       .to(".reveal__media", { clipPath: "circle(85% at 50% 50%)", ease: "power2.inOut", duration: 1 }, 0)
       .to(".reveal__media img", { scale: 1, ease: "power2.out", duration: 1 }, 0)
