@@ -1,3 +1,6 @@
+import { isDatabaseConfigured } from "@/lib/server/db";
+import { insertLead, markLeadForwarded } from "@/lib/server/leads";
+
 const ALLOWED_FIELDS = [
   "name",
   "phone",
@@ -16,7 +19,7 @@ const ALLOWED_FIELDS = [
 
 const MAX_LENGTH = 500;
 
-/** Receives leads from the landing page forms and forwards them to the CRM webhook. */
+/** Receives leads from the landing page forms, stores them for the admin panel and forwards them to the CRM webhook. */
 export async function POST(request: Request) {
   let body: unknown;
   try {
@@ -41,22 +44,40 @@ export async function POST(request: Request) {
   lead.received_at = new Date().toISOString();
 
   const endpoint = process.env.LEAD_WEBHOOK_URL;
-  if (!endpoint) {
-    console.warn("LEAD_WEBHOOK_URL is not set; lead was not forwarded.", { source: lead.source });
-    return Response.json({ ok: true, forwarded: false });
+  const databaseConfigured = isDatabaseConfigured();
+  if (!endpoint && !databaseConfigured) {
+    console.warn("Neither DATABASE_URL nor LEAD_WEBHOOK_URL is set; lead was not saved.", { source: lead.source });
+    return Response.json({ ok: true, stored: false, forwarded: false });
   }
 
-  try {
-    const res = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(lead),
-    });
-    if (!res.ok) throw new Error(`Webhook responded ${res.status}`);
-  } catch (error) {
-    console.error("Lead webhook failed", error);
-    return Response.json({ ok: false, error: "forward_failed" }, { status: 502 });
+  let leadId: string | null = null;
+  if (databaseConfigured) {
+    try {
+      leadId = await insertLead(lead);
+    } catch (error) {
+      console.error("Saving lead failed", error);
+    }
   }
 
-  return Response.json({ ok: true, forwarded: true });
+  let forwarded = false;
+  if (endpoint) {
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(lead),
+      });
+      if (!res.ok) throw new Error(`Webhook responded ${res.status}`);
+      forwarded = true;
+      if (leadId) await markLeadForwarded(leadId).catch((error) => console.error("Marking lead forwarded failed", error));
+    } catch (error) {
+      console.error("Lead webhook failed", error);
+    }
+  }
+
+  // The visitor only sees an error when the lead was lost everywhere.
+  if (!leadId && !forwarded) {
+    return Response.json({ ok: false, error: "save_failed" }, { status: 502 });
+  }
+  return Response.json({ ok: true, stored: Boolean(leadId), forwarded });
 }
