@@ -5,7 +5,7 @@
   "description": "Codename Greater Kharadi landing page by Ceratec Group",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/dakshil-15/ceratec-greater-kharadi.git"
+    "url": "git+https://github.com/fe-techTeam/ceratec-greater-kharadi.git"
   },
   "scripts": {
     "dev": "next dev",
