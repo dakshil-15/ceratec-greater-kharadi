@@ -215,6 +215,8 @@
     padding: 1rem; border-right: 0; border-bottom: 1px solid var(--adm-line);
   }
   .adm-nav { display: flex; flex-wrap: wrap; flex: 1; justify-content: flex-end; }
+  /* Below this the links can't sit beside the brand, so they take their own row */
+  @media (max-width: 480px) { .adm-nav { flex-basis: 100%; justify-content: flex-start; } }
   .adm-side__foot { margin-top: 0; width: 100%; }
   .adm-main { padding-top: 1.5rem; }
   .adm-filters__search { grid-column: 1 / -1; }

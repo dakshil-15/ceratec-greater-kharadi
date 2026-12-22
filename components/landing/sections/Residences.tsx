@@ -16,6 +16,7 @@ export function Residences() {
         </p>
       </header>
 
+      <p className="swipe-hint">Swipe to compare homes &rarr;</p>
       <div className="res-grid">
         {RESIDENCE_CARDS.map((card) => (
           <article key={card.no} className={card.duplex ? "res-card res-card--duplex" : "res-card"} data-tilt>

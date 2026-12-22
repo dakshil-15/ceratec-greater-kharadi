@@ -1,5 +1,6 @@
 import "server-only";
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
+import { io } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
@@ -58,7 +59,10 @@ function readSessionToken(token: string | undefined): Session | null {
 }
 
 export async function getAdminSession() {
-  return readSessionToken((await cookies()).get(SESSION_COOKIE)?.value);
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
+  // The expiry check reads the clock, so keep it out of prerendering.
+  await io();
+  return readSessionToken(token);
 }
 
 /** Redirects to the login page unless the request carries a valid admin session. */

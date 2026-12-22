@@ -31,7 +31,8 @@ export function Location() {
             <span className="loc-map__pin" aria-hidden="true"></span>
           </div>
         </div>
-        <figcaption>Map not to scale. Swipe to explore on mobile.</figcaption>
+        <span className="loc-map__hint" aria-hidden="true">&larr; Swipe the map &rarr;</span>
+        <figcaption>Map not to scale.</figcaption>
       </figure>
 
       <ConnectTabs />

@@ -1,5 +1,6 @@
 import { AIR_VERSE, DECKS, FACT_NUMBERS, FACT_WORDS, TOWNSHIP_PANELS, type Stat } from "@/lib/content";
 import { Amenities } from "../Amenities";
+import { MapZoom } from "../MapZoom";
 
 /** A number GSAP counts up to; the server renders the final value. */
 export function CountUp({ num, decimals = 0, separator }: Stat) {
@@ -75,35 +76,38 @@ export function Township() {
           </span>
         </article>
 
-        {TOWNSHIP_PANELS.map((p, i) => (
-          <article
-            key={p.image.src}
-            className={p.shape === "tall" ? "panel panel--feature panel--tall" : "panel panel--feature"}
-            data-cursor="view"
-          >
-            <div className={`panel__media media media--${p.shape}${p.mono ? " media--mono" : ""}`}>
-              <img src={p.image.src} srcSet={p.image.srcSet} sizes={p.image.sizes} alt={p.image.alt} loading="lazy" />
-            </div>
-            <div className="panel__copy">
-              <span className="panel__index">{String(i + 1).padStart(2, "0")}</span>
-              <h3>
-                {p.title.strong && (
-                  <>
-                    <b>{p.title.strong}</b>{" "}
-                  </>
-                )}
-                {p.title.text}
-                {p.title.small && (
-                  <>
-                    {" "}
-                    <small>{p.title.small}</small>
-                  </>
-                )}
-              </h3>
-              <p>{p.text}</p>
-            </div>
-          </article>
-        ))}
+        <p className="swipe-hint swipe-hint--light">Swipe to see more &rarr;</p>
+        <div className="township__cards">
+          {TOWNSHIP_PANELS.map((p, i) => (
+            <article
+              key={p.image.src}
+              className={p.shape === "tall" ? "panel panel--feature panel--tall" : "panel panel--feature"}
+              data-cursor="view"
+            >
+              <div className={`panel__media media media--${p.shape}${p.mono ? " media--mono" : ""}`}>
+                <img src={p.image.src} srcSet={p.image.srcSet} sizes={p.image.sizes} alt={p.image.alt} loading="lazy" />
+              </div>
+              <div className="panel__copy">
+                <span className="panel__index">{String(i + 1).padStart(2, "0")}</span>
+                <h3>
+                  {p.title.strong && (
+                    <>
+                      <b>{p.title.strong}</b>{" "}
+                    </>
+                  )}
+                  {p.title.text}
+                  {p.title.small && (
+                    <>
+                      {" "}
+                      <small>{p.title.small}</small>
+                    </>
+                  )}
+                </h3>
+                <p>{p.text}</p>
+              </div>
+            </article>
+          ))}
+        </div>
 
         <article className="panel panel--outro">
           <p className="display display--sm">
@@ -148,6 +152,11 @@ export function Masterplan() {
             sizes="100vw"
             alt="Circular site masterplan of Greater Kharadi with towers around a central podium"
             loading="lazy"
+          />
+          <MapZoom
+            src="/assets/masterplan.webp"
+            alt="Circular site masterplan of Greater Kharadi with towers around a central podium"
+            label="Masterplan"
           />
         </div>
         <figcaption>

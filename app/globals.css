@@ -1874,3 +1874,142 @@ a.price-table__row--hl:hover { background: linear-gradient(90deg, var(--red-deep
 @media (prefers-reduced-motion: reduce) {
   .ty__in, .ty__check-ring, .ty__check-tick, .ty__ring::after { animation: none; opacity: 1; translate: none; stroke-dashoffset: 0; }
 }
+
+/* =========================================================
+   PHONE: readability, spacing and swipe layouts
+   Keep last so it wins over the earlier responsive rules.
+   ========================================================= */
+.township__cards { display: contents; }
+.swipe-hint, .loc-map__hint, .map-zoom { display: none; }
+.hero__dot { font-style: normal; }
+
+@media (max-width: 900px) {
+  /* Small labels: 12px floor, calmer tracking. The logo lockup is left as designed. */
+  .kicker, .hero__trio span, .hero__offer p, .hero__wa, .hero__offer .btn, .hero__place,
+  .menu__links small, .menu__call span, .menu__wa, .panel__hint, .res-card__top, .res-card__area small,
+  .res-card__price span, .res-card__link, .duplex-visual__label, .ledger__row::before, .ledger__k,
+  .plate__head small, .plate__benefits span, .legacy__badge small, .legacy__stats small,
+  .enquire__contact a span, .enquire__visit span, .enquire__site span,
+  .form__field input:focus + label, .form__field input:not(:placeholder-shown) + label,
+  .form__field--select label, .form__field--visit label, .form__chips legend, .form__chips span,
+  .form__consent, .form__assure, .form--compact .form__chips span, .form--compact .form__consent,
+  .drawer__call span, .modal__badge, .footer__legal, .footer__copy, .footer__credit, .film__hud,
+  .reveal__intro span, .reveal__note, .plan__map figcaption, .deck li::before, .amen__tabs button,
+  .amen__list li::before, .air__icons li, .air__visual figcaption, .price-table__media span, .phase small,
+  .plans__tabs button, .plans__expand, .lightbox__hint, .spec__no, .more-btn, .loc-map figcaption,
+  .growth b, .dock a, .dock button, .ty__back span, .ty__steps small, .ty__legal {
+    font-size: .75rem;
+    letter-spacing: .1em;
+  }
+  .dock a, .dock button { letter-spacing: .06em; }
+
+  /* Body copy */
+  .fact p, .spec p, .growth li, .amen__list li, .panel__copy p, .res-card__desc, .phase span,
+  .phases__note, .price-table__row span:nth-child(2), .price-table__row span:nth-child(3) {
+    font-size: .95rem;
+    line-height: 1.6;
+  }
+
+  /* Comfortable tap targets */
+  .res-card__link { margin-top: .6rem; padding: .85rem 0; }
+  .footer__legal a, .footer__copy a, .footer__credit a { display: inline-block; padding-block: .8rem; }
+
+  /* First screen */
+  .nav__cta .btn { display: none; }
+  .hero__offer { flex-direction: column; align-items: stretch; text-align: center; gap: 1rem; }
+  .hero__ctas { justify-items: stretch; gap: .4rem; }
+  .hero__offer .btn { justify-content: center; white-space: nowrap; }
+  .hero__wa { justify-self: center; padding: .7rem 0 .3rem; }
+  .hero__sub > span:last-of-type { display: block; }
+  .hero__dot { display: none; }
+
+  /* Swipeable cards, with the next one peeking in */
+  .swipe-hint { display: block; margin-bottom: -1rem; font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+  .swipe-hint--light { margin-bottom: -2.8rem; color: var(--gold-hi); }
+  .panel__hint { display: none; }
+
+  .res-grid, .township__cards {
+    display: flex;
+    gap: 1rem;
+    margin-inline: calc(var(--pad) * -1);
+    padding-inline: var(--pad);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--pad);
+    scrollbar-width: none;
+  }
+  .res-grid { margin-top: 2rem; padding-bottom: .5rem; }
+  .res-grid > .res-card, .township__cards > .panel { flex: 0 0 min(84%, 420px); min-width: 0; scroll-snap-align: start; }
+  .res-grid > .res-card { min-height: 0; }
+  .res-card--duplex { grid-column: auto; }
+  .res-card__big { margin-top: 1.6rem; }
+  .res-card .duplex-visual { display: none; }
+  .res-card--duplex .res-card__big { margin-top: 1.6rem; }
+  .res-card--duplex .res-card__big span { font-size: 5.6rem; }
+  .res-card--duplex .res-card__big small { letter-spacing: .14em; }
+  .res-card__area small { letter-spacing: .06em; }
+  .hero__eyebrow, .own__tag { font-size: .75rem; }
+  .township__cards .panel__media { aspect-ratio: 4 / 5; max-height: 56svh; width: 100%; }
+  .township__cards .panel__copy { column-gap: 1rem; margin-top: 1.2rem; }
+
+  /* Masterplan fits the screen and opens full screen to zoom */
+  .plan__map-inner { position: relative; overflow: hidden; }
+  .plan__map img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 9% 50%; }
+  .map-zoom { display: flex; position: absolute; inset: 0; align-items: flex-end; justify-content: flex-end; padding: 0 var(--pad) .5rem; background: none; border: 0; cursor: zoom-in; font-family: inherit; }
+  .map-zoom span, .loc-map__hint { padding: .6rem .9rem; background: var(--maroon); color: #fff; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+
+  /* Location map swipe cue */
+  .loc-map { position: relative; }
+  .loc-map__hint { display: block; position: absolute; top: 1rem; right: 1rem; pointer-events: none; }
+}
+
+/* Legacy stats: two-column grid on narrow screens, matching the enquiry contacts */
+@media (max-width: 900px) {
+  .legacy__stats { column-gap: 1.25rem; row-gap: 0; border: 0; }
+  .legacy__stats li:nth-child(n) { align-content: start; gap: .6rem; padding: 1.4rem 0 1.6rem; border: 0; border-top: 1px solid rgba(255, 255, 255, .14); }
+  .legacy__stats small { line-height: 1.5; }
+}
+
+/* Enquiry contacts: two-column grid on narrow screens */
+@media (max-width: 900px) {
+  .enquire__contact { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.25rem; row-gap: 0; margin-top: 2.5rem; }
+  .enquire__contact > * { display: grid; align-content: start; gap: .5rem; padding: 1.4rem 0 1.6rem; border-top: 1px solid rgba(255, 255, 255, .14); }
+  .enquire__contact > a, .enquire__contact > .enquire__visit { width: auto; font-size: clamp(1.05rem, 4.4vw, 1.5rem); line-height: 1.3; white-space: nowrap; }
+  .enquire__site { font-size: .95rem; line-height: 1.6; }
+}
+
+/* Too narrow for two columns of long values */
+@media (max-width: 599px) {
+  .enquire__contact > a[target], .enquire__contact > .enquire__site { grid-column: 1 / -1; }
+}
+
+/* Very narrow phones */
+@media (max-width: 359px) {
+  .res-card--duplex .res-card__big span { font-size: 4.2rem; }
+  .res-card--duplex .res-card__big small { letter-spacing: .06em; }
+  .air .display { font-size: 2.05rem; }
+}
+
+/* The logo tagline hangs below the slim scrolled bar and covers page text on phones */
+.brand__tag { transition: opacity .3s, visibility .3s; }
+@media (max-width: 900px) {
+  .nav.is-scrolled .brand__tag { opacity: 0; visibility: hidden; }
+}
+
+/* Small laptops and landscape tablets: stop the hero offer text being squeezed into a column */
+@media (min-width: 901px) and (max-width: 1200px) {
+  .hero__base { flex-wrap: wrap; row-gap: 1.25rem; }
+  .hero__offer { gap: 1.25rem; flex: none; margin-left: auto; }
+  .hero__offer p { flex: none; letter-spacing: .12em; }
+  .hero__trio { gap: 1.25rem; }
+  .hero__trio li + li { padding-left: 1.25rem; }
+}
+
+/* Overflow: `hidden` boxes can still be nudged sideways by focus or in-page jumps, `clip` ones can't */
+.facts, .advantage, .footer, .film__stage { overflow: clip; }
+
+/* Footer wordmark fits narrow phones */
+@media (max-width: 420px) {
+  .footer__big, .ty__foot .footer__big { font-size: 12.4vw; }
+}
